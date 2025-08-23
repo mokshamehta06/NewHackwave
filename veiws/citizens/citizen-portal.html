@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Portal - Municipal Services</title>
+    <link rel="stylesheet" href="citizen-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <span>Citizen Portal</span>
+            </div>
+        </div>
+        <div class="top-bar-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search services, documents, or help...">
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <div class="language-switcher">
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+            <div class="notifications" onclick="toggleNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="profile-menu" onclick="toggleProfileMenu()">
+                <img src="https://via.placeholder.com/40x40/4F46E5/FFFFFF?text=JD" alt="Profile" class="profile-avatar">
+                <span>John Doe</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Rail / Quick Actions -->
+        <aside class="left-rail">
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="openReportIssue()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Report Issue</span>
+                    </button>
+                    <button class="action-btn" onclick="openTrackComplaint()">
+                        <i class="fas fa-search"></i>
+                        <span>Track Complaint</span>
+                    </button>
+                    <button class="action-btn" onclick="openPayBill()">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pay Bill</span>
+                    </button>
+                    <button class="action-btn" onclick="openRequestCertificate()">
+                        <i class="fas fa-certificate"></i>
+                        <span>Request Certificate</span>
+                    </button>
+                    <button class="action-btn" onclick="openBookAppointment()">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Book Appointment</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Voice Assistant Widget -->
+            <div class="voice-assistant">
+                <h4>Voice Assistant</h4>
+                <div class="voice-controls">
+                    <button class="mic-btn" id="micBtn" onclick="toggleVoiceRecording()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <div class="voice-status">
+                        <span id="voiceStatus">Click to speak</span>
+                    </div>
+                    <button class="tts-toggle" onclick="toggleTTS()">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+                <div class="live-transcript" id="liveTranscript">
+                    <p>Voice transcript will appear here...</p>
+                </div>
+            </div>
+
+            <!-- Accessibility Controls -->
+            <div class="accessibility-controls">
+                <h4>Accessibility</h4>
+                <div class="control-group">
+                    <button class="accessibility-btn" onclick="toggleHighContrast()">
+                        <i class="fas fa-adjust"></i>
+                        High Contrast
+                    </button>
+                    <button class="accessibility-btn" onclick="increaseTextSize()">
+                        <i class="fas fa-text-height"></i>
+                        Text Size +
+                    </button>
+                    <button class="accessibility-btn" onclick="toggleScreenReader()">
+                        <i class="fas fa-eye"></i>
+                        Screen Reader
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Smart Start / Personalized Cards -->
+            <section class="smart-start">
+                <h2>Welcome back, John!</h2>
+                <div class="personalized-cards">
+                    <div class="smart-card alert-card">
+                        <div class="card-header">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>My Area Alerts</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="alert-item urgent">
+                                <span class="alert-dot"></span>
+                                <div>
+                                    <p>Water service interruption</p>
+                                    <small>Main St. - Today 2-6 PM</small>
+                                </div>
+                            </div>
+                            <div class="alert-item info">
+                                <span class="alert-dot"></span>
+                                <div>
+                                    <p>Road construction</p>
+                                    <small>Oak Ave. - Next week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="smart-card pickup-card">
+                        <div class="card-header">
+                            <i class="fas fa-truck"></i>
+                            <h3>Next Pickup</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="pickup-info">
+                                <div class="pickup-type">
+                                    <i class="fas fa-recycle"></i>
+                                    <span>Recycling</span>
+                                </div>
+                                <div class="pickup-date">
+                                    <strong>Tomorrow</strong>
+                                    <small>8:00 AM</small>
+                                </div>
+                            </div>
+                            <button class="reminder-btn">Set Reminder</button>
+                        </div>
+                    </div>
+
+                    <div class="smart-card bills-card">
+                        <div class="card-header">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <h3>Bills & Dues</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="bill-item">
+                                <span>Water Bill</span>
+                                <span class="amount due">$89.50</span>
+                            </div>
+                            <div class="bill-item">
+                                <span>Property Tax</span>
+                                <span class="amount paid">$1,250.00</span>
+                            </div>
+                            <button class="pay-now-btn">Pay Now</button>
+                        </div>
+                    </div>
+
+                    <div class="smart-card requests-card">
+                        <div class="card-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Open Requests</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="request-item">
+                                <div class="request-info">
+                                    <span>Pothole Report</span>
+                                    <small>Submitted 3 days ago</small>
+                                </div>
+                                <span class="status in-progress">In Progress</span>
+                            </div>
+                            <div class="request-item">
+                                <div class="request-info">
+                                    <span>Birth Certificate</span>
+                                    <small>Submitted 1 week ago</small>
+                                </div>
+                                <span class="status ready">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Grid -->
+            <section class="services-section">
+                <h2>All Services</h2>
+                <div class="services-grid">
+                    <div class="service-item" onclick="openService('report-issue')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>Report Issue</h4>
+                        <p>Report problems in your area</p>
+                    </div>
+                    <div class="service-item" onclick="openService('certificates')">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Certificates</h4>
+                        <p>Request official documents</p>
+                    </div>
+                    <div class="service-item" onclick="openService('payments')">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Payments</h4>
+                        <p>Pay bills and fees online</p>
+                    </div>
+                    <div class="service-item" onclick="openService('appointments')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Appointments</h4>
+                        <p>Schedule meetings with staff</p>
+                    </div>
+                    <div class="service-item" onclick="openService('permits')">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Permits</h4>
+                        <p>Apply for permits and licenses</p>
+                    </div>
+                    <div class="service-item" onclick="openService('voting')">
+                        <i class="fas fa-vote-yea"></i>
+                        <h4>Voting</h4>
+                        <p>Voter registration and info</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals and Overlays -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+    
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="notifications-panel">
+        <div class="panel-header">
+            <h3>Notifications</h3>
+            <button onclick="toggleNotifications()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="notifications-list">
+            <div class="notification-item unread">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <p>Your birth certificate is ready for pickup</p>
+                    <small>2 hours ago</small>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <p>Payment processed successfully</p>
+                    <small>1 day ago</small>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <p>Service interruption scheduled</p>
+                    <small>2 days ago</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Menu -->
+    <div id="profileMenu" class="profile-menu-dropdown">
+        <a href="#"><i class="fas fa-user"></i> My Profile</a>
+        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        <a href="#"><i class="fas fa-history"></i> Activity History</a>
+        <a href="#"><i class="fas fa-question-circle"></i> Help & Support</a>
+        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <script src="citizen-script.js"></script>
+</body>
+</html>
